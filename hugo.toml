@@ -51,6 +51,7 @@ abbrDateFmt = "Jan 2"
 brandIconFile = "imagens/empty-house.webp"
 dateFmt = "02-01-2006"
 subtitle = "Opiniões"
+customStylesheets = ["css/comments.css"]
   
 [[params.social]]
   name = "GitHub"

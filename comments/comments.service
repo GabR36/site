@@ -1,0 +1,31 @@
+# /etc/systemd/system/comments.service
+[Unit]
+Description=Servidor de comentarios do site
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=comments
+Environment=COMMENTS_DATA_DIR=/var/lib/comments
+Environment=COMMENTS_SITE_ROOT=/var/www/gabch
+Environment=COMMENTS_ALLOWED_ORIGINS=https://mentolog.top,https://www.mentolog.top
+ExecStart=/usr/bin/python3 /opt/comments/server.py serve
+Restart=on-failure
+
+# limites de recurso (VPS pequeno)
+MemoryMax=64M
+CPUQuota=25%
+TasksMax=32
+
+# isolamento
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadOnlyPaths=/var/www/gabch
+RestrictAddressFamilies=AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target
